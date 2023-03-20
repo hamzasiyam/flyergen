@@ -1,68 +1,121 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Input Form</title>
+  <title>Input Form</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <h1>Input Form</h1>
-    <form method="POST">
+  <div class="slides">
+     <form action="/" method="POST">
+    <div class="slide" id="slide-1">
+      <h1>Create your flyer</h1>
+      <p>Please fill in the details below to create your flyer</p>
+      <button class="start-btn">Start</button>
+    </div>
 
-      <label for="template">Select a flyer template:</label>
+    <div class="slide" id="slide-2">
+      <h2>Select a flyer template:</h2>
+      <p>Choose one of the flyer templates provided to customize your design.</p>
+      <label for="template">Flyer Template:</label>
       <select name="template" id="template">
         <option value="general-movie-night-flyer.docx">General Movie Night Flyer</option>
         <option value="general-red-flyer.docx">General Red Flyer</option>
         <!-- Add more options for other templates here -->
-      </select><br><br>
+      </select>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
+    <div class="slide" id="slide-3">
+      <h2>Heading:</h2>
+      <p>Please enter the heading for your flyer.</p>
       <label for="heading">Heading:</label>
-      <input type="text" id="heading" name="heading" required><br><br>
+      <input type="text" id="heading" name="heading" required>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
-      <label for="month">Month:</label>
-      <input type="text" id="month" name="month" required><br><br>
+    <div class="slide" id="slide-4">
+      <h2>Date and Time:</h2>
+      <p>Please enter the date and time for your event.</p>
+      <div class="date-time">
+        <div class="date">
+          <label for="month">Month:</label>
+          <input type="text" id="month" name="month" required>
+          <label for="day">Day:</label>
+          <input type="text" id="day" name="day" required>
+          <label for="year">Year:</label>
+          <input type="text" id="year" name="year" required>
+        </div>
+        <div class="time">
+          <label for="hour">Hour:</label>
+          <input type="text" id="hour" name="hour" required>
+          <label for="minute">Minute:</label>
+          <input type="text" id="minute" name="minute" required>
+          <label for="ampm">AM/PM:</label>
+          <input type="text" id="ampm" name="ampm" required>
+        </div>
+      </div>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
-      <label for="day">Day:</label>
-      <input type="text" id="day" name="day" required><br><br>
-
-      <label for="year">Year:</label>
-      <input type="text" id="year" name="year" required><br><br>
-
+    <div class="slide" id="slide-5">
+      <h2>Branch and Location:</h2>
+      <p>Please enter the branch and location for your event.</p>
       <label for="branch">Branch:</label>
-      <input type="text" id="branch" name="branch" required><br><br>
-
+      <input type="text" id="branch" name="branch" required>
       <label for="location">Location:</label>
-      <input type="text" id="location" name="location" required><br><br>
-
+      <input type="text" id="location" name="location" required>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
+        <div class="slide" id="slide-6">
+      <h2>Description:</h2>
+      <p>Please enter a brief description of your event.</p>
       <label for="description">Description:</label>
-      <input type="text" id="description" name="description" required><br><br>
+      <input type="text" id="description" name="description" required>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
-      <label for="hour">Hour:</label>
-      <input type="text" id="hour" name="hour" required><br><br>
+    <div class="slide" id="slide-7">
+      <h2>End Time:</h2>
+      <p>Please enter the end time for your event.</p>
+      <div class="time">
+        <label for="end_hour">End Hour:</label>
+        <input type="text" id="end_hour" name="end_hour" required>
+        <label for="end_minute">End Minute:</label>
+        <input type="text" id="end_minute" name="end_minute" required>
+        <label for="end_ampm">End AM/PM:</label>
+        <input type="text" id="end_ampm" name="end_ampm" required>
+      </div>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
-      <label for="minute">Minute:</label>
-      <input type="text" id="minute" name="minute" required><br><br>
-
-      <label for="ampm">AM/PM:</label>
-      <input type="text" id="ampm" name="ampm" required><br><br>
-
-      <label for="end_hour">End Hour:</label>
-      <input type="text" id="end_hour" name="end_hour" required><br><br>
-
-      <label for="end_minute">End Minute:</label>
-      <input type="text" id="end_minute" name="end_minute" required><br><br>
-
-      <label for="end_ampm">End AM/PM:</label>
-      <input type="text" id="end_ampm" name="end_ampm" required><br><br>
-
+    <div class="slide" id="slide-8">
+      <h2>Call-to-Action:</h2>
+      <p>Please enter the call-to-action for your flyer.</p>
       <label for="cta">Call-to-Action:</label>
-      <input type="text" id="cta" name="cta" required><br><br>
+      <input type="text" id="cta" name="cta" required>
+      <button class="prev-btn">Prev</button>
+      <button class="next-btn">Next</button>
+    </div>
 
+    <div class="slide" id="slide-9">
+      <h2>Contact Information:</h2>
+      <p>Please enter your contact information for the flyer.</p>
       <label for="contact_email">Contact Email:</label>
-      <input type="email" id="contact_email" name="contact_email" required><br><br>
-
+      <input type="email" id="contact_email" name="contact_email" required>
       <label for="contact_phone">Contact Phone:</label>
-      <input type="tel" id="contact_phone" name="contact_phone" required><br><br>
+      <input type="tel" id="contact_phone" name="contact_phone" required>
+      <button class="prev-btn">Prev</button>
+      <button type="submit" class="submit-btn">Submit</button>
+    </div>
+     </form>
+  </div>
 
-      <input type="submit" value="Submit">
-    </form>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
