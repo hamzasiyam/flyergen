@@ -1,0 +1,6 @@
+Flask==2.1.1
+docxtpl==0.16.6
+Werkzeug==2.1.2
+python-docx==0.8.11
+lxml==4.7.1
+mysql-connector-python==8.0.28

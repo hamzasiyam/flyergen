@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Success</title>
+  </head>
+  <body>
+    <h1>Flyer Generated Successfully!</h1>
+    <p>
+      Share this link to download the flyer: <br />
+      <a href="{{ url_for('download', unique_id=unique_id) }}">{{ request.url_root }}download/{{ unique_id }}</a>
+    </p>
+  </body>
+</html>
