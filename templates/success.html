@@ -2,12 +2,15 @@
 <html>
   <head>
     <title>Success</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   </head>
   <body>
+    <div class="slide">
     <h1>Flyer Generated Successfully!</h1>
     <p>
-      Share this link to download the flyer: <br />
+      Your download is ready! Share or download this link now: <br />
       <a href="{{ url_for('download', unique_id=unique_id) }}">{{ request.url_root }}download/{{ unique_id }}</a>
     </p>
+    </div>
   </body>
 </html>
