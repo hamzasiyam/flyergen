@@ -1,0 +1,1 @@
+9999999999{"name": "docxcompose", "version": "1.4.0", "summary": "Compose .docx documents", "platform": null, "requires_dist": ["lxml", "python-docx>=0.8.8", "setuptools", "six", "babel", "pytest ; extra == \"test\"", "pytest ; extra == \"tests\""], "requires_python": null, "files": [], "_cache_version": "1.0.0"}
