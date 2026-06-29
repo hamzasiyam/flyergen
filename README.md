@@ -3,7 +3,6 @@
 ![Python](https://img.shields.io/badge/Python-3.10-blue)
 ![Flask](https://img.shields.io/badge/Flask-2.x-black)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Tests](https://img.shields.io/badge/tests-smoke%20checks-yellow)
 ![Status](https://img.shields.io/badge/status-active-brightgreen)
 
 Flyer Generator is a Flask web application for creating customized `.docx`
@@ -22,19 +21,6 @@ entry point, while the `modules/` package separates application setup, routing,
 configuration, flyer generation, and email delivery. Flask is used for HTTP
 routing, HTML template rendering, static file serving, form handling, and file
 download responses. `docxtpl` handles the Word document templating layer.
-
-## Table of Contents
-
-- [Project Description](#project-description)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Tests](#tests)
-- [Contributing](#contributing)
-- [License](#license)
-- [References](#references)
 
 ## Features
 
@@ -68,6 +54,35 @@ flyer_templates/         # Source DOCX templates
 generated_flyers/        # Generated DOCX output files
 requirements.txt         # Runtime dependency list
 pyproject.toml           # Poetry project metadata
+```
+
+## Program Flow
+
+```mermaid
+flowchart TD
+  A["User opens the Flyer Generator app"] --> B["Flask handles GET /"]
+  B --> C["Render templates/index.html"]
+  C --> D["User completes the multi-step form"]
+  D --> E["User submits POST / with flyer details"]
+  E --> F["routes.index reads request.form"]
+  F --> G["flyer_service.generate_flyer validates selected template"]
+  G --> H{"Template exists?"}
+  H -- "No" --> I["Return HTTP 400 with template error"]
+  H -- "Yes" --> J["docxtpl renders the selected .docx template"]
+  J --> K["Save generated flyer in generated_flyers/ with UUID filename"]
+  K --> L["Render templates/success.html with download link"]
+  L --> M{"User action"}
+  M -- "Download flyer" --> N["Flask handles GET /download/<unique_id>"]
+  N --> O["flyer_service.find_generated_flyer locates saved file"]
+  O --> P{"File exists?"}
+  P -- "No" --> Q["Return HTTP 404 File not found"]
+  P -- "Yes" --> R["send_file returns the flyer as an attachment"]
+  M -- "Email link" --> S["Flask handles POST /send_email"]
+  S --> T["email_service reads SMTP environment variables"]
+  T --> U{"SMTP configured?"}
+  U -- "No" --> V["Return HTTP 500 generic email error"]
+  U -- "Yes" --> W["Build and send email with download link"]
+  W --> X["Return email sent confirmation"]
 ```
 
 ## Installation
@@ -160,7 +175,7 @@ from `flyer_templates/`.
 ## Tests
 
 There is not currently a committed automated test suite in this repository.
-Until a `tests/` directory is added, use this smoke check to verify that the
+Until a `tests/` directory is added, use this syntax check to verify that the
 Python modules compile:
 
 ```bash
@@ -198,6 +213,23 @@ git checkout -b feature/your-change
 Please avoid committing generated flyers, local virtual environments, secrets,
 or machine-specific files.
 
+## Statement of AI Use
+
+I use generative AI to accelerate my coding, but strictly maintain a "human in
+the loop" to ensure accountability and accuracy. Because AI is not a substitute
+for foundational programming knowledge and can produce confident errors
+(hallucinations), I actively apply my expertise to debug and refine all
+automated suggestions.
+
+I am also highly vigilant against AI bias, recognizing that machine learning
+models can easily absorb and amplify historical inequalities. To build fair
+applications, I critically evaluate my algorithms and avoid flawed proxies—
+*using an easily measurable but misleading metric to represent a complex
+reality, much like using a person's zip code to judge their financial
+reliability*. By recognizing these limitations, I ensure incomplete data does
+not unfairly penalize vulnerable groups. Ultimately, the responsibility for the
+code rests entirely with me.
+
 ## License
 
 This project is licensed under the MIT License.
@@ -207,3 +239,5 @@ This project is licensed under the MIT License.
 "This README was structured based on the principles outlined in How to Write a Good README File for Your GitHub Project (https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/) by freeCodeCamp."
 
 "Code comments were written using principles from AI Programming with Python - Module Name: Commenting in Python (https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) by Udacity."
+
+"The Statement of AI Use was informed by the University of Maryland Robert H. Smith School of Business resource on artificial intelligence and career empowerment (https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment)."
