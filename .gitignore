@@ -1,0 +1,50 @@
+# Python bytecode and interpreter caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments and local dependency folders
+.venv/
+venv/
+env/
+ENV/
+
+# Python tooling caches
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Flask and local environment secrets
+.env
+.env.*
+!.env.example
+!.env.template
+instance/
+
+# Generated application output
+generated_flyers/
+tmp/
+
+# Logs and large local diagnostics
+*.log
+stderr.log
+replit_zip_error_log.txt
+
+# Replit/local editor state that should not be committed
+.breakpoints
+.config/
+.upm/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

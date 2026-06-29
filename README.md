@@ -56,6 +56,11 @@ requirements.txt         # Runtime dependency list
 pyproject.toml           # Poetry project metadata
 ```
 
+Folders such as `venv/`, `.cache/`, `__pycache__/`, `tmp/`, and
+`generated_flyers/` are local or runtime artifacts. They are intentionally
+ignored by `.gitignore` so the repository stays focused on source code,
+templates, static assets, and documentation.
+
 ## Program Flow
 
 ```mermaid

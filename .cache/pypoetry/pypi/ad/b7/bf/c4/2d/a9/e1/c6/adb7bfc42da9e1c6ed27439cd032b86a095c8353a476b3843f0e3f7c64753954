@@ -1,1 +1,0 @@
-9999999999{"name": "python-docx", "version": "0.8.11", "summary": "Create and update Microsoft Word .docx files.", "platform": "", "requires_dist": ["lxml>=2.3.2"], "requires_python": null, "files": [], "_cache_version": "1.0.0"}
