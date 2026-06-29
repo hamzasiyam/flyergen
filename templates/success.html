@@ -9,11 +9,11 @@
     <h1>Flyer Generated Successfully!</h1>
     <p>
       Your download is ready! Share or download this link now: <br />
-      <a href="{{ url_for('download', unique_id=unique_id) }}">{{ request.url_root }}download/{{ unique_id }}</a>
+      <a href="{{ download_link }}">{{ download_link }}</a>
     </p>
     <h2>Email the download link:</h2>
     <form method="POST" action="{{ url_for('send_email') }}">
-      <input type="hidden" name="download_link" value="{{ request.url_root }}download/{{ unique_id }}">
+      <input type="hidden" name="download_link" value="{{ download_link }}">
       <label for="email">Enter your email:</label>
       <input type="email" id="email" name="email" required>
       <button type="submit">Send Email</button>
