@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flyer Generator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="top-nav" aria-label="Main navigation">
+    <a href="{{ url_for('index') }}">Flyer Generator</a>
+    <a href="{{ url_for('api_console') }}">API Console</a>
+    <a href="{{ url_for('auth_login') }}">Google Login</a>
+  </nav>
+
+  <div class="slides">
+    <form action="/" method="POST" data-flyer-form>
+      <div class="slide" id="slide-1">
+        <h1>Create your flyer</h1>
+        <p>Fill in the event details and choose a Word flyer template.</p>
+        <button type="button" class="start-btn">Start</button>
+      </div>
+
+      <div class="slide" id="slide-2">
+        <h2>Select a flyer template</h2>
+        <label for="template">Flyer Template</label>
+        <select name="template" id="template">
+          {% for template in templates %}
+            <option value="{{ template.id }}">{{ template.name }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-3">
+        <h2>Heading</h2>
+        <label for="heading">Heading</label>
+        <input type="text" id="heading" name="heading" required>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-4">
+        <h2>Date and Time</h2>
+        <div class="date-time">
+          <div class="date">
+            <label for="month">Month</label>
+            <input type="text" id="month" name="month" required>
+            <label for="day">Day</label>
+            <input type="text" id="day" name="day" required>
+            <label for="year">Year</label>
+            <input type="text" id="year" name="year" required>
+          </div>
+          <div class="time">
+            <label for="hour">Hour</label>
+            <input type="text" id="hour" name="hour" required>
+            <label for="minute">Minute</label>
+            <input type="text" id="minute" name="minute" required>
+            <label for="ampm">AM/PM</label>
+            <input type="text" id="ampm" name="ampm" required>
+          </div>
+        </div>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-5">
+        <h2>Branch and Location</h2>
+        <label for="branch">Branch</label>
+        <input type="text" id="branch" name="branch" required>
+        <label for="location">Location</label>
+        <input type="text" id="location" name="location" required>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-6">
+        <h2>Description</h2>
+        <label for="description">Description</label>
+        <input type="text" id="description" name="description" required>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-7">
+        <h2>End Time</h2>
+        <div class="time">
+          <label for="end_hour">End Hour</label>
+          <input type="text" id="end_hour" name="end_hour" required>
+          <label for="end_minute">End Minute</label>
+          <input type="text" id="end_minute" name="end_minute" required>
+          <label for="end_ampm">End AM/PM</label>
+          <input type="text" id="end_ampm" name="end_ampm" required>
+        </div>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-8">
+        <h2>Call-to-Action</h2>
+        <label for="cta">Call-to-Action</label>
+        <input type="text" id="cta" name="cta" required>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <div class="slide" id="slide-9">
+        <h2>Contact Information</h2>
+        <label for="contact_email">Contact Email</label>
+        <input type="email" id="contact_email" name="contact_email" required>
+        <label for="contact_phone">Contact Phone</label>
+        <input type="tel" id="contact_phone" name="contact_phone" required>
+        <button type="button" class="prev-btn">Prev</button>
+        <button type="submit" class="submit-btn">Submit</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

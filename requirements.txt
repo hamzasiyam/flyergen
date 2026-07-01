@@ -1,1 +1,6 @@
-FlaskdocxtplWerkzeugpython-docxJinja2
+Flask
+Jinja2
+Werkzeug
+docxtpl
+python-docx
+redis

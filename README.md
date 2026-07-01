@@ -1,248 +1,147 @@
 # Flyer Generator
 
-![Python](https://img.shields.io/badge/Python-3.10-blue)
-![Flask](https://img.shields.io/badge/Flask-2.x-black)
-![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
-![Status](https://img.shields.io/badge/status-active-brightgreen)
-
-Flyer Generator is a Flask web application for creating customized `.docx`
-flyers from reusable Microsoft Word templates.
-
-## Project Description
-
-Flyer Generator provides a browser-based form where users enter event details,
-choose a flyer template, and generate a downloadable Word document. The app
-renders submitted form values into templates stored in `flyer_templates/`, saves
-the generated files in `generated_flyers/`, and exposes a unique download link
-for each generated flyer.
-
-The project is organized as a modular Flask application. `main.py` is the single
-entry point, while the `modules/` package separates application setup, routing,
-configuration, flyer generation, and email delivery. Flask is used for HTTP
-routing, HTML template rendering, static file serving, form handling, and file
-download responses. `docxtpl` handles the Word document templating layer.
-
-## Features
-
-- Multi-step web form for collecting flyer content.
-- Template selection from existing `.docx` flyer designs.
-- Dynamic Word document generation with `docxtpl`.
-- Unique generated file names using UUIDs.
-- Download route for generated flyers.
-- Optional email delivery of flyer download links through SMTP.
-- Modular application structure with a single executable entry point.
+Flask app for creating `.docx` flyers from reusable Word templates. It includes
+a browser form, a REST JSON API, Google OAuth 2.0 login, protected API
+resources, and Redis-backed rate limiting.
 
 ## Project Structure
 
 ```text
-main.py                  # Single entry point for local runs and WSGI imports
-passenger_wsgi.py        # Deployment adapter that exposes main.app
-modules/
-  __init__.py
-  app_factory.py         # Builds and configures the Flask application
-  config.py              # Shared filesystem paths and app configuration
-  routes.py              # Flask routes and request/response flow
-  flyer_service.py       # DOCX rendering and generated-file lookup
-  email_service.py       # SMTP configuration and email delivery
-templates/
-  index.html             # Flyer creation form
-  success.html           # Download and email confirmation page
-static/
-  script.js              # Multi-step form behavior
-  style.css              # App styling
-flyer_templates/         # Source DOCX templates
-generated_flyers/        # Generated DOCX output files
-requirements.txt         # Runtime dependency list
-pyproject.toml           # Poetry project metadata
+main.py                    # Local entry point
+passenger_wsgi.py          # Passenger WSGI adapter
+flyergen/                  # Flask package
+  api.py                   # REST JSON API
+  oauth.py                 # Google OAuth 2.0 routes
+  rate_limit.py            # Redis rate limiting
+  routes.py                # Browser routes
+  templates/               # HTML templates
+  static/                  # CSS and JavaScript
+assets/flyer_templates/    # Source DOCX flyer templates
+data/generated_flyers/     # Runtime DOCX output
+data/local_artifacts/      # Local diagnostics moved out of root
 ```
 
-Folders such as `venv/`, `.cache/`, `__pycache__/`, `tmp/`, and
-`generated_flyers/` are local or runtime artifacts. They are intentionally
-ignored by `.gitignore` so the repository stays focused on source code,
-templates, static assets, and documentation.
-
-## Program Flow
-
-```mermaid
-flowchart TD
-  A["User opens the Flyer Generator app"] --> B["Flask handles GET /"]
-  B --> C["Render templates/index.html"]
-  C --> D["User completes the multi-step form"]
-  D --> E["User submits POST / with flyer details"]
-  E --> F["routes.index reads request.form"]
-  F --> G["flyer_service.generate_flyer validates selected template"]
-  G --> H{"Template exists?"}
-  H -- "No" --> I["Return HTTP 400 with template error"]
-  H -- "Yes" --> J["docxtpl renders the selected .docx template"]
-  J --> K["Save generated flyer in generated_flyers/ with UUID filename"]
-  K --> L["Render templates/success.html with download link"]
-  L --> M{"User action"}
-  M -- "Download flyer" --> N["Flask handles GET /download/<unique_id>"]
-  N --> O["flyer_service.find_generated_flyer locates saved file"]
-  O --> P{"File exists?"}
-  P -- "No" --> Q["Return HTTP 404 File not found"]
-  P -- "Yes" --> R["send_file returns the flyer as an attachment"]
-  M -- "Email link" --> S["Flask handles POST /send_email"]
-  S --> T["email_service reads SMTP environment variables"]
-  T --> U{"SMTP configured?"}
-  U -- "No" --> V["Return HTTP 500 generic email error"]
-  U -- "Yes" --> W["Build and send email with download link"]
-  W --> X["Return email sent confirmation"]
-```
-
-## Installation
-
-### Requirements
-
-- Python 3.10
-- pip
-- A modern browser
-- Optional: SMTP credentials for sending download links by email
-
-Runtime dependencies are listed in `requirements.txt`:
-
-- Flask
-- docxtpl
-- Werkzeug
-- python-docx
-- Jinja2
-
-### Setup
-
-1. Clone the repository and move into the project directory:
-
-```bash
-git clone <repository-url>
-cd flyergen
-```
-
-2. Create a virtual environment:
+## Setup
 
 ```bash
 python -m venv .venv
-```
-
-3. Activate the virtual environment:
-
-```bash
-# Windows PowerShell
 .\.venv\Scripts\Activate.ps1
-
-# macOS/Linux
-source .venv/bin/activate
-```
-
-4. Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+Copy `.env.example` values into your environment before using OAuth, Redis, or
+email. At minimum, set:
 
-Start the Flask development server from the project root:
+```bash
+APP_SECRET_KEY=replace-with-a-random-secret
+GOOGLE_CLIENT_ID=your-google-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+REDIS_URL=redis://localhost:6379/0
+```
+
+In Google Cloud, create an OAuth client for a web application and add this
+redirect URI:
+
+```text
+http://127.0.0.1:5000/auth/callback
+```
+
+Start Redis locally, then run the app:
 
 ```bash
 python main.py
 ```
 
-Open the application in your browser:
+Open:
 
 ```text
 http://127.0.0.1:5000
+http://127.0.0.1:5000/api
 ```
 
-Then complete the form, choose a flyer template, submit it, and download the
-generated flyer from the success page.
+## REST API
 
-## Configuration
-
-The email feature uses SMTP environment variables. Set these before running the
-app if you want users to email generated flyer download links:
+Public endpoints:
 
 ```bash
-# Windows PowerShell
-$env:SMTP_SERVER = "smtp.example.com"
-$env:SMTP_PORT = "587"
-$env:SENDER_EMAIL = "you@example.com"
-$env:SENDER_PASSWORD = "your-password"
-
-# macOS/Linux
-export SMTP_SERVER="smtp.example.com"
-export SMTP_PORT="587"
-export SENDER_EMAIL="you@example.com"
-export SENDER_PASSWORD="your-password"
+curl http://127.0.0.1:5000/api/v1/health
+curl http://127.0.0.1:5000/api/v1/templates
 ```
 
-Generated flyers are written to `generated_flyers/`. Source templates are read
-from `flyer_templates/`.
-
-## Tests
-
-There is not currently a committed automated test suite in this repository.
-Until a `tests/` directory is added, use this syntax check to verify that the
-Python modules compile:
+Protected endpoints require a Google OAuth session. In a browser, visit
+`/auth/login`, finish Google login, then use the signed Flask `session` cookie
+for curl:
 
 ```bash
-python -m compileall main.py modules
+curl -H "Cookie: session=<session-cookie>" \
+  http://127.0.0.1:5000/api/v1/me
 ```
 
-When tests are added, the recommended standard-library command is:
+Create a flyer:
 
 ```bash
-python -m unittest discover -s tests
+curl -X POST http://127.0.0.1:5000/api/v1/flyers \
+  -H "Content-Type: application/json" \
+  -H "Cookie: session=<session-cookie>" \
+  -d '{
+    "template": "general-spring_flyer.docx",
+    "heading": "Summer Reading Kickoff",
+    "month": "July",
+    "day": "12",
+    "year": "2026",
+    "hour": "10",
+    "minute": "00",
+    "ampm": "AM",
+    "end_hour": "12",
+    "end_minute": "00",
+    "end_ampm": "PM",
+    "branch": "Main Library",
+    "location": "Community Room",
+    "description": "Stories, crafts, and signups for all ages.",
+    "cta": "Register today",
+    "contact_email": "library@example.com",
+    "contact_phone": "555-0100"
+  }'
 ```
 
-If the project later adopts `pytest`, run:
+Other protected resources:
 
 ```bash
-pytest
+curl -H "Cookie: session=<session-cookie>" \
+  http://127.0.0.1:5000/api/v1/flyers/<flyer-id>
+
+curl -L -H "Cookie: session=<session-cookie>" \
+  -o flyer.docx \
+  http://127.0.0.1:5000/api/v1/flyers/<flyer-id>/download
+
+curl -X POST http://127.0.0.1:5000/api/v1/flyers/<flyer-id>/email \
+  -H "Content-Type: application/json" \
+  -H "Cookie: session=<session-cookie>" \
+  -d '{"email": "recipient@example.com"}'
 ```
 
-## Contributing
+Protected API responses include Redis rate-limit headers:
 
-Contributions are welcome. To contribute:
+```text
+X-RateLimit-Limit
+X-RateLimit-Remaining
+X-RateLimit-Window-Seconds
+```
 
-1. Fork the repository.
-2. Create a feature branch:
+## Checks
 
 ```bash
-git checkout -b feature/your-change
+python -m compileall main.py flyergen
 ```
-
-3. Make focused changes that match the existing modular structure.
-4. Add or update tests when behavior changes.
-5. Run the available checks before opening a pull request.
-6. Open a pull request with a clear summary of the change and any testing notes.
-
-Please avoid committing generated flyers, local virtual environments, secrets,
-or machine-specific files.
-
-## Statement of AI Use
-
-I use generative AI to accelerate my coding, but strictly maintain a "human in
-the loop" to ensure accountability and accuracy. Because AI is not a substitute
-for foundational programming knowledge and can produce confident errors
-(hallucinations), I actively apply my expertise to debug and refine all
-automated suggestions.
-
-I am also highly vigilant against AI bias, recognizing that machine learning
-models can easily absorb and amplify historical inequalities. To build fair
-applications, I critically evaluate my algorithms and avoid flawed proxies—
-*using an easily measurable but misleading metric to represent a complex
-reality, much like using a person's zip code to judge their financial
-reliability*. By recognizing these limitations, I ensure incomplete data does
-not unfairly penalize vulnerable groups. Ultimately, the responsibility for the
-code rests entirely with me.
-
-## License
-
-This project is licensed under the MIT License.
 
 ## References
 
-"This README was structured based on the principles outlined in How to Write a Good README File for Your GitHub Project (https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/) by freeCodeCamp."
+/ [How to Write a Good README File for Your GitHub Project](https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/) by freeCodeCamp.
 
-"Code comments were written using principles from AI Programming with Python - Module Name: Commenting in Python (https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) by Udacity."
+/ [Commenting in Python](https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) by Udacity.
 
-"The Statement of AI Use was informed by the University of Maryland Robert H. Smith School of Business resource on artificial intelligence and career empowerment (https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment)."
+/ [Artificial Intelligence and Career Empowerment](https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment) by the University of Maryland Robert H. Smith School of Business.
+
+## License
+
+MIT

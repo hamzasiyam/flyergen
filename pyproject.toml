@@ -1,17 +1,19 @@
 [tool.poetry]
-name = "python-template"
+name = "flyer-generator"
 version = "0.1.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
+description = "Flask flyer generator with a REST JSON API."
+authors = ["Flyer Generator Maintainers <maintainers@example.com>"]
 
 [tool.poetry.dependencies]
-python = ">=3.10.0,<3.11"
-replit = "^3.2.4"
+python = ">=3.10.0,<3.12"
 Flask = "^2.1.3"
+Jinja2 = "*"
+Werkzeug = "*"
 docxtpl = "^0.16.6"
-app = "^0.0.1"
+python-docx = "*"
+redis = "*"
 
-[tool.poetry.dev-dependencies]
+[tool.poetry.group.dev.dependencies]
 debugpy = "^1.6.2"
 replit-python-lsp-server = {extras = ["yapf", "rope", "pyflakes"], version = "^1.5.9"}
 toml = "^0.10.2"

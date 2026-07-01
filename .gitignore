@@ -30,7 +30,9 @@ dist/
 instance/
 
 # Generated application output
-generated_flyers/
+data/generated_flyers/*
+!data/generated_flyers/.gitkeep
+data/local_artifacts/
 tmp/
 
 # Logs and large local diagnostics

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flyer API Console</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="{{ url_for('index') }}">Flyer Generator</a>
+      <a href="{{ url_for('api_console') }}">API Console</a>
+      <a href="{{ url_for('auth_login') }}">Google Login</a>
+    </nav>
+
+    <main class="api-console">
+      <section class="api-toolbar">
+        <h1>Flyer API Console</h1>
+        <div class="api-actions">
+          <button type="button" data-action="status">Auth Status</button>
+          <a class="button-link" href="{{ url_for('auth_login') }}">Google Login</a>
+          <button type="button" data-action="logout">Logout</button>
+        </div>
+      </section>
+
+      <section class="api-grid">
+        <div class="api-panel">
+          <h2>Requests</h2>
+          <div class="api-actions">
+            <button type="button" data-action="health">GET Health</button>
+            <button type="button" data-action="templates">GET Templates</button>
+            <button type="button" data-action="me">GET Me</button>
+            <button type="button" data-action="create">POST Flyer</button>
+          </div>
+
+          <label for="api-template">Template</label>
+          <select id="api-template"></select>
+
+          <label for="api-body">JSON Body</label>
+          <textarea id="api-body" rows="18" spellcheck="false"></textarea>
+        </div>
+
+        <div class="api-panel">
+          <h2>Response</h2>
+          <pre id="api-output" aria-live="polite">{}</pre>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='api_console.js') }}"></script>
+  </body>
+</html>
