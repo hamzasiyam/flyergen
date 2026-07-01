@@ -6,7 +6,7 @@ from .email_service import EmailConfigurationError, send_download_email
 from .flyer_service import find_generated_flyer, generate_flyer
 from .oauth import current_user, login_required
 from .rate_limit import rate_limited
-from .template_catalog import list_flyer_templates
+from .template_catalog import list_flyer_templates, resolve_template_selection
 
 FLYER_FIELDS = [
   "heading",
@@ -34,9 +34,13 @@ def _json_error(error, message, status_code):
   return response
 
 
-def _flyer_payload(payload):
+def _flyer_payload(payload, template_folder):
   data = {field: str(payload.get(field, "")) for field in FLYER_FIELDS}
-  data["template"] = str(payload.get("template", ""))
+  selection = payload.get(
+    "flyer_number",
+    payload.get("template_number", payload.get("template", "")),
+  )
+  data["template"] = resolve_template_selection(selection, template_folder)
   return data
 
 
@@ -61,6 +65,20 @@ def register_api_routes(app):
       "templates": list_flyer_templates(current_app.config["TEMPLATE_FOLDER"])
     })
 
+  @app.get("/api/v1/flyers/available")
+  def api_available_flyers():
+    templates = list_flyer_templates(current_app.config["TEMPLATE_FOLDER"])
+    return jsonify({
+      "flyers": [
+        {
+          "number": template["number"],
+          "name": template["name"],
+          "template": template["id"],
+        }
+        for template in templates
+      ]
+    })
+
   @app.get("/api/v1/me")
   @login_required
   @rate_limited()
@@ -78,7 +96,7 @@ def register_api_routes(app):
 
     try:
       flyer = generate_flyer(
-        _flyer_payload(payload),
+        _flyer_payload(payload, current_app.config["TEMPLATE_FOLDER"]),
         current_app.config["TEMPLATE_FOLDER"],
         current_app.config["UPLOAD_FOLDER"],
       )

@@ -3,7 +3,7 @@ const bodyInput = document.querySelector("#api-body");
 const templateSelect = document.querySelector("#api-template");
 
 const sampleBody = {
-  template: "general-spring_flyer.docx",
+  flyer_number: 1,
   heading: "Summer Reading Kickoff",
   month: "July",
   day: "12",
@@ -72,20 +72,21 @@ async function loadTemplates() {
 
   for (const template of data.templates) {
     const option = document.createElement("option");
-    option.value = template.id;
-    option.textContent = template.name;
+    option.value = template.number;
+    option.textContent = `${template.number}. ${template.name}`;
     templateSelect.append(option);
   }
 
   if (data.templates.length > 0) {
-    sampleBody.template = data.templates[0].id;
+    sampleBody.flyer_number = data.templates[0].number;
   }
   bodyInput.value = JSON.stringify(sampleBody, null, 2);
 }
 
 templateSelect.addEventListener("change", () => {
   const body = JSON.parse(bodyInput.value);
-  body.template = templateSelect.value;
+  delete body.template;
+  body.flyer_number = Number(templateSelect.value);
   bodyInput.value = JSON.stringify(body, null, 2);
 });
 

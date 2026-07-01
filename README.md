@@ -21,6 +21,8 @@ data/generated_flyers/     # Runtime DOCX output
 data/local_artifacts/      # Local diagnostics moved out of root
 ```
 
+
+
 ## Setup
 
 ```bash
@@ -59,6 +61,8 @@ http://127.0.0.1:5000
 http://127.0.0.1:5000/api
 ```
 
+
+
 ## REST API
 
 Public endpoints:
@@ -66,7 +70,10 @@ Public endpoints:
 ```bash
 curl http://127.0.0.1:5000/api/v1/health
 curl http://127.0.0.1:5000/api/v1/templates
+curl http://127.0.0.1:5000/api/v1/flyers/available
 ```
+
+`/api/v1/flyers/available` returns each flyer with a one-based `number`.
 
 Protected endpoints require a Google OAuth session. In a browser, visit
 `/auth/login`, finish Google login, then use the signed Flask `session` cookie
@@ -84,7 +91,7 @@ curl -X POST http://127.0.0.1:5000/api/v1/flyers \
   -H "Content-Type: application/json" \
   -H "Cookie: session=<session-cookie>" \
   -d '{
-    "template": "general-spring_flyer.docx",
+    "flyer_number": 1,
     "heading": "Summer Reading Kickoff",
     "month": "July",
     "day": "12",
@@ -103,6 +110,9 @@ curl -X POST http://127.0.0.1:5000/api/v1/flyers \
     "contact_phone": "555-0100"
   }'
 ```
+
+The API still accepts `"template": "general-spring_flyer.docx"` for existing
+clients, but new clients can use `flyer_number`.
 
 Other protected resources:
 
@@ -128,19 +138,23 @@ X-RateLimit-Remaining
 X-RateLimit-Window-Seconds
 ```
 
+
+
 ## Checks
 
 ```bash
 python -m compileall main.py flyergen
 ```
 
+
+
 ## References
 
-/ [How to Write a Good README File for Your GitHub Project](https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/) by freeCodeCamp.
+[How to Write a Good README File for Your GitHub Project](https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/) by freeCodeCamp.
 
-/ [Commenting in Python](https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) by Udacity.
+[Commenting in Python](https://www.udacity.com/course/ai-programming-python-nanodegree--nd089) by Udacity.
 
-/ [Artificial Intelligence and Career Empowerment](https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment) by the University of Maryland Robert H. Smith School of Business.
+[Artificial Intelligence and Career Empowerment](https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment) by the University of Maryland Robert H. Smith School of Business.
 
 ## License
 
